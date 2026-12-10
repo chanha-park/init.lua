@@ -1,5 +1,4 @@
 return {
-    { 'samjwill/nvim-unception' },
     {
         'neovimhaskell/haskell-vim',
         config = function()
