@@ -38,6 +38,14 @@ return {
 
     clangd = {
         cmd = {
+            'systemd-run',
+            '--user',
+            '--scope',
+            '--quiet',
+            '-p',
+            'MemoryMax=12G',
+            '-p',
+            'MemorySwapMax=0',
             'clangd',
             '--clang-tidy',
             '--completion-style=detailed',
