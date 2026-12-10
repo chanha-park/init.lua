@@ -62,3 +62,23 @@ vim.keymap.set(
     ':Oil<CR>',
     { desc = "open 'Oil' file browser" }
 )
+
+local function move_tab(n)
+    local cur = vim.fn.tabpagenr()
+    local last = vim.fn.tabpagenr('$')
+    vim.cmd.tabnext((cur - 1 + n) % last + 1)
+end
+
+vim.keymap.set('n', 'g<C-l>', function()
+    move_tab(vim.v.count1)
+end, { desc = 'next tab' })
+vim.keymap.set('n', 'g<C-h>', function()
+    move_tab(-vim.v.count1)
+end, { desc = 'previous tab' })
+
+vim.keymap.set('c', '<C-a>', '<Home>', { desc = 'start of line' })
+-- vim.keymap.set('c', '<C-e>', '<End>', { desc = 'end of line' })
+vim.keymap.set('c', '<C-b>', '<Left>', { desc = 'back one character' })
+vim.keymap.set('c', '<C-f>', '<Right>', { desc = 'forward one character' })
+vim.keymap.set('c', '<A-b>', '<S-Left>', { desc = 'back one word' })
+vim.keymap.set('c', '<A-f>', '<S-Right>', { desc = 'forward one word' })
