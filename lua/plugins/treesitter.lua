@@ -1,81 +1,76 @@
+local function ts_select(key, query)
+    return {
+        key,
+        function()
+            require('nvim-treesitter-textobjects.select').select_textobject(
+                query,
+                'textobjects'
+            )
+        end,
+        mode = { 'x', 'o' },
+        desc = 'Select ' .. query,
+    }
+end
+
+local function ts_swap_next(query)
+    return function()
+        require('nvim-treesitter-textobjects.swap').swap_next(
+            query,
+            'textobjects'
+        )
+    end
+end
+
+local function ts_swap_previous(query)
+    return function()
+        require('nvim-treesitter-textobjects.swap').swap_previous(
+            query,
+            'textobjects'
+        )
+    end
+end
+
 return {
-    -- Highlight, edit, and navigate code
-    'nvim-treesitter/nvim-treesitter',
-    branch = 'main',
-    dependencies = {
-        'nvim-treesitter/nvim-treesitter-textobjects',
-        {
-            'nvim-treesitter/nvim-treesitter-textobjects',
-            branch = 'main',
-        },
+    {
+        -- Highlight, edit, and navigate code
+        'nvim-treesitter/nvim-treesitter',
+        branch = 'main',
+        build = ':TSUpdate',
     },
-    build = ':TSUpdate',
-    -- [[ Configure Treesitter ]]
-    -- See `:help nvim-treesitter`
-    config = function()
-        local isdisabled = function(lang, buf)
-            local max_filesize = 100 * 1024 -- 100 KB
-            local ok, stats =
-                pcall(vim.loop.fs_stat, vim.api.nvim_buf_get_name(buf))
-            if ok and stats and stats.size > max_filesize then
-                return true
-            end
-        end
-        require('nvim-treesitter').setup({
-            -- Add languages to be installed here that you want installed for treesitter
-            -- ensure_installed = { 'c', 'lua', 'vim', 'vimdoc', 'query' },
-            ignore_install = { 'javascript' },
-
-            -- Autoinstall languages that are not installed. Defaults to false (but you can change for yourself!)
-            auto_install = false,
-
-            highlight = {
-                enable = true,
-                disable = isdisabled,
-
-                additional_vim_regex_highlighting = false,
+    {
+        'nvim-treesitter/nvim-treesitter-textobjects',
+        branch = 'main',
+        init = function()
+            vim.g.no_plugin_maps = true
+            vim.g.no_rust_maps = true
+        end,
+        opts = {
+            move = {
+                set_jumps = true,
             },
-            indent = {
-                enable = true,
-                disable = isdisabled,
+        },
+        keys = {
+            ts_select('af', '@function.outer'),
+            ts_select('if', '@function.inner'),
+            ts_select('aa', '@parameter.outer'),
+            ts_select('ia', '@parameter.inner'),
+            ts_select('ac', '@comment.outer'),
+            ts_select('ic', '@comment.inner'),
+            {
+                '<leader>l',
+                ts_swap_next('@parameter.inner'),
+                mode = { 'n', 'x' },
+                desc = 'Swap next parameter',
             },
-            textobjects = {
-                select = {
-                    enable = true,
-                    disable = isdisabled,
-
-                    -- Automatically jump forward to textobjects, similar to targets.vim
-                    lookahead = true,
-
-                    keymaps = {
-                        -- You can use the capture groups defined in textobjects.scm
-                        ['af'] = '@function.outer',
-                        ['if'] = '@function.inner',
-                        ['aa'] = '@parameter.outer', -- mnemonic: argument
-                        ['ia'] = '@parameter.inner', -- mnemonic: argument
-                        ['ac'] = '@comment.outer',
-                        -- ["ac"] = "@class.outer",
-                        -- you can optionally set descriptions to the mappings (used in the desc parameter of nvim_buf_set_keymap
-                        -- ["ic"] = { query = "@class.inner", desc = "Select inner part of a class region" },
-                    },
-                    -- You can choose the select mode (default is charwise 'v')
-                    -- selection_modes = {
-                    --     ['@parameter.outer'] = 'v', -- charwise
-                    --     ['@function.outer'] = 'V', -- linewise
-                    --     ['@class.outer'] = '<c-v>', -- blockwise
-                    -- },
-                },
-
-                swap = {
-                    enable = true,
-                    swap_next = {
-                        ['<leader>l'] = '@parameter.inner',
-                    },
-                    swap_previous = {
-                        ['<leader>h'] = '@parameter.inner',
-                    },
-                },
+            {
+                '<leader>h',
+                ts_swap_previous('@parameter.inner'),
+                mode = { 'n', 'x' },
+                desc = 'Swap previous parameter',
             },
-        })
-    end,
+        },
+        config = function()
+            --
+        end,
+    },
 }
