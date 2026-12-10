@@ -1,9 +1,13 @@
 return {
     -- Highlight, edit, and navigate code
     'nvim-treesitter/nvim-treesitter',
-    branch = 'master',
+    branch = 'main',
     dependencies = {
         'nvim-treesitter/nvim-treesitter-textobjects',
+        {
+            'nvim-treesitter/nvim-treesitter-textobjects',
+            branch = 'main',
+        },
     },
     build = ':TSUpdate',
     -- [[ Configure Treesitter ]]
@@ -17,9 +21,9 @@ return {
                 return true
             end
         end
-        require('nvim-treesitter.configs').setup({
+        require('nvim-treesitter').setup({
             -- Add languages to be installed here that you want installed for treesitter
-            ensure_installed = { 'c', 'lua', 'vim', 'vimdoc', 'query' },
+            -- ensure_installed = { 'c', 'lua', 'vim', 'vimdoc', 'query' },
             ignore_install = { 'javascript' },
 
             -- Autoinstall languages that are not installed. Defaults to false (but you can change for yourself!)
@@ -35,17 +39,17 @@ return {
                 enable = true,
                 disable = isdisabled,
             },
-            incremental_selection = {
-                enable = true,
-                disable = isdisabled,
-
-                keymaps = {
-                    init_selection = false,
-                    node_incremental = '<C-n>',
-                    scope_incremental = false,
-                    node_decremental = '<C-p>',
-                },
-            },
+            -- incremental_selection = {
+            --     enable = true,
+            --     disable = isdisabled,
+            --
+            --     keymaps = {
+            --         init_selection = false,
+            --         node_incremental = '<C-n>',
+            --         scope_incremental = false,
+            --         node_decremental = '<C-p>',
+            --     },
+            -- },
             textobjects = {
                 select = {
                     enable = true,
