@@ -39,17 +39,6 @@ return {
                 enable = true,
                 disable = isdisabled,
             },
-            -- incremental_selection = {
-            --     enable = true,
-            --     disable = isdisabled,
-            --
-            --     keymaps = {
-            --         init_selection = false,
-            --         node_incremental = '<C-n>',
-            --         scope_incremental = false,
-            --         node_decremental = '<C-p>',
-            --     },
-            -- },
             textobjects = {
                 select = {
                     enable = true,
