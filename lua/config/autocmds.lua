@@ -16,3 +16,13 @@ vim.api.nvim_create_autocmd('TermOpen', {
     group = vim.api.nvim_create_augroup('PreventHang', { clear = true }),
     pattern = '*',
 })
+
+vim.api.nvim_create_autocmd('FileType', {
+    callback = function()
+        vim.treesitter.start()
+        vim.opt.foldmethod = 'expr'
+        vim.opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+    end,
+    group = vim.api.nvim_create_augroup('StartTreesitter', { clear = true }),
+    pattern = { 'lua', 'markdown', 'yaml', 'c', 'cpp', 'bash', 'rust' },
+})
