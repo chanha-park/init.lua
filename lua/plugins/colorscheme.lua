@@ -10,6 +10,9 @@ return {
             },
             highlights = {
                 WinSeparator = { fg = '$green' },
+                TelescopePreviewBorder = { fg = '$green' },
+                TelescopeResultsBorder = { fg = '$green' },
+                TelescopePromptBorder = { fg = '$green' },
             },
         },
         config = function(_, opts)
