@@ -41,7 +41,7 @@ return {
         'nvim-treesitter/nvim-treesitter-textobjects',
         branch = 'main',
         init = function()
-            vim.g.no_plugin_maps = true
+            -- vim.g.no_plugin_maps = true
             vim.g.no_rust_maps = true
         end,
         opts = {
