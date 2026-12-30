@@ -23,10 +23,47 @@ vim.keymap.set(
     { desc = 'Open terminal in the directory of current file' }
 )
 
-vim.keymap.set('n', '<A-S-h>', '<C-W><', { desc = 'Resize window Left' })
-vim.keymap.set('n', '<A-S-l>', '<C-W>>', { desc = 'Resize window Right' })
-vim.keymap.set('n', '<A-S-k>', '<C-W>+', { desc = 'Resize window Up' })
-vim.keymap.set('n', '<A-S-j>', '<C-W>-', { desc = 'Resize window Down' })
+local function decrease_win_width()
+    local cur = vim.api.nvim_win_get_width(0)
+    vim.api.nvim_win_resize(0, cur - vim.v.count1, -1)
+end
+local function increase_win_width()
+    local cur = vim.api.nvim_win_get_width(0)
+    vim.api.nvim_win_resize(0, cur + vim.v.count1, -1)
+end
+local function decrease_win_height()
+    local cur = vim.api.nvim_win_get_height(0)
+    vim.api.nvim_win_resize(0, -1, cur - vim.v.count1)
+end
+local function increase_win_height()
+    local cur = vim.api.nvim_win_get_height(0)
+    vim.api.nvim_win_resize(0, -1, cur + vim.v.count1)
+end
+
+vim.keymap.set(
+    'n',
+    '<A-S-h>',
+    decrease_win_width,
+    { desc = 'Resize window Left' }
+)
+vim.keymap.set(
+    'n',
+    '<A-S-l>',
+    increase_win_width,
+    { desc = 'Resize window Right' }
+)
+vim.keymap.set(
+    'n',
+    '<A-S-k>',
+    decrease_win_height,
+    { desc = 'Resize window Up' }
+)
+vim.keymap.set(
+    'n',
+    '<A-S-j>',
+    increase_win_height,
+    { desc = 'Resize window Down' }
+)
 
 vim.keymap.set(
     'n',
