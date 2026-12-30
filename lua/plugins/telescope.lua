@@ -5,7 +5,7 @@ local is_inside_work_tree = {}
 
 return {
     'nvim-telescope/telescope.nvim',
-    branch = 'master',
+    branch = 'next',
     dependencies = {
         'nvim-lua/plenary.nvim',
         -- Fuzzy Finder Algorithm which requires local dependencies to be built.
