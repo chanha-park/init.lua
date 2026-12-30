@@ -7,9 +7,6 @@
 --  If you want to override the default filetypes that your language server will attach to you can
 --  define the property 'filetypes' to the map in question.
 
-local global_tblgen_compile_commands =
-    vim.fs.normalize('~/llvm/llvm-build-20/tablegen_compile_commands.yml')
-
 return {
     lua_ls = {
         Lua = {
@@ -73,14 +70,19 @@ return {
 
     tblgen_lsp_server = {
         cmd = {
-            'tblgen-lsp-server',
+            os.getenv('TBLGEN_LSP') or 'tblgen-lsp-server',
             '--tablegen-compilation-database=tablegen_compile_commands.yml',
-            '--tablegen-compilation-database='
-                .. global_tblgen_compile_commands,
+            os.getenv('TBLGEN_COMPDB')
+                and '--tablegen-compilation-database='
+                    .. vim.fs.normalize(os.getenv('TBLGEN_COMPDB')),
         },
     },
 
-    mlir_lsp_server = {},
+    mlir_lsp_server = {
+        cmd = {
+            os.getenv('MLIR_LSP') or 'mlir-lsp-server',
+        },
+    },
 
     ts_ls = {},
 
